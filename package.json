@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "lint": "ng lint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
@@ -28,8 +29,14 @@
     "angular-eslint": "21.4.0",
     "eslint": "^10.3.0",
     "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
     "typescript-eslint": "8.59.2"
+  },
+  "lint-staged": {
+    "*.{ts,html}": ["eslint --fix", "prettier --write"],
+    "*.css": "prettier --write"
   }
 }
