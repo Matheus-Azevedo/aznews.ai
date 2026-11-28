@@ -25,6 +25,8 @@
     "@angular/build": "^21.2.31",
     "@angular/cli": "^21.2.31",
     "@angular/compiler-cli": "^21.2.0",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^10.0.1",
     "angular-eslint": "21.4.0",
     "eslint": "^10.3.0",
@@ -36,7 +38,10 @@
     "typescript-eslint": "8.59.2"
   },
   "lint-staged": {
-    "*.{ts,html}": ["eslint --fix", "prettier --write"],
+    "*.{ts,html}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
     "*.css": "prettier --write"
   }
 }
