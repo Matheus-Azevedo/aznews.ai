@@ -16,7 +16,13 @@ Escopo atual: **uma landing page** com imagem em `public/assets/ia-catequese-cat
 | Fontes    | Google Fonts: Crimson Pro 600, Crimson Pro 400 itálico, Source Sans 3 400 |
 | Imagens   | arquivo em `public/assets/`, servido como asset estático                  |
 
+| API | Node 24 (`node:http`, TypeScript nativo) em `server/` |
+| Banco | PostgreSQL 19.0 no Docker (`infra/compose.yaml`, `.env.development`) |
+
 Versões: `package.json`.
+
+Toda rota da API precisa de um teste E2E em `tests/api/...` que sobe o servidor real
+(`tests/api-server.ts`) e acessa o banco real.
 
 ## Estrutura
 
@@ -40,7 +46,10 @@ Ignorados no git: `node_modules`, `dist`, `.angular/cache` (`.gitignore`).
 
 ```bash
 npm install
+npm run services:up
+npm run start:api
 npm start
+npm test
 npm run build
 npm run lint
 npm run format
