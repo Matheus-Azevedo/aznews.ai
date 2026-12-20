@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import { startApiServer } from '../../../api-server';
+import { startApiServer } from '../../../../support/api-server';
 
 let baseUrl = '';
 let closeServer: (() => Promise<void>) | undefined;

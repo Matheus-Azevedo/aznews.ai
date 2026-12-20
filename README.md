@@ -2,7 +2,7 @@
 
 Projeto do **Curso Dev**: inteligência artificial em diálogo com a fé católica. O repositório entrega uma **landing page** em [Angular](https://angular.dev/) 21 (LTS) e TypeScript.
 
-**Stack:** CSS em `src/styles.css`, fontes Crimson Pro e Source Sans 3, imagem em `public/assets/`.
+**Stack:** CSS em `client/src/styles.css`, fontes Crimson Pro e Source Sans 3, imagem em `public/assets/`.
 
 Instruções para agentes e contexto do repo: [`AGENTS.md`](./AGENTS.md).
 
