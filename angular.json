@@ -36,13 +36,13 @@
         }
       },
       "root": "",
-      "sourceRoot": "src",
+      "sourceRoot": "client/src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "browser": "src/main.ts",
+            "browser": "client/src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
@@ -50,7 +50,7 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.css"]
+            "styles": ["client/src/styles.css"]
           },
           "configurations": {
             "production": {
@@ -78,6 +78,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
             "production": {
               "buildTarget": "aznews:build:production"
@@ -91,7 +94,12 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+            "lintFilePatterns": [
+              "client/src/**/*.ts",
+              "client/src/**/*.html",
+              "server/**/*.ts",
+              "tests/**/*.ts"
+            ]
           }
         }
       }

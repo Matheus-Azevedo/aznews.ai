@@ -1,6 +1,6 @@
 import { chromium, type Browser } from 'playwright';
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import { startStaticServer } from './static-server';
+import { startStaticServer } from '../support/static-server';
 
 const home = {
   title: 'aznews.ai — Catequese',
