@@ -94,7 +94,12 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": ["client/src/**/*.ts", "client/src/**/*.html", "server/**/*.ts"]
+            "lintFilePatterns": [
+              "client/src/**/*.ts",
+              "client/src/**/*.html",
+              "server/**/*.ts",
+              "tests/**/*.ts"
+            ]
           }
         }
       }

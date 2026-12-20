@@ -3,6 +3,7 @@ const eslint = require('@eslint/js');
 const { defineConfig } = require('eslint/config');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
+const vitest = require('@vitest/eslint-plugin');
 const eslintConfigPrettier = require('eslint-config-prettier/flat');
 
 module.exports = defineConfig([
@@ -33,6 +34,10 @@ module.exports = defineConfig([
         },
       ],
     },
+  },
+  {
+    files: ['tests/**/*.ts'],
+    extends: [vitest.configs.recommended],
   },
   {
     files: ['**/*.html'],
