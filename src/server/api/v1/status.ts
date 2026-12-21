@@ -1,4 +1,4 @@
-import { query } from '../../infra/database.ts';
+import { query } from '../../infra/database';
 
 export interface Status {
   updated_at: string;
@@ -21,8 +21,7 @@ export async function getStatus(): Promise<Status> {
     text: 'SHOW max_connections;',
   });
   const openedConnectionsResult = await query<{ count: number }>({
-    text: 'SELECT COUNT(*)::int AS count FROM pg_stat_activity WHERE datname = $1;',
-    values: [process.env['POSTGRES_DB']],
+    text: 'SELECT COUNT(*)::int AS count FROM pg_stat_activity WHERE datname = current_database();',
   });
 
   return {

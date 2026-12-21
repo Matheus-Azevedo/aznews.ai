@@ -46,3 +46,6 @@ Thumbs.db
 # Variáveis de ambiente (credenciais locais)
 .env*
 !.env.example
+
+# Vercel
+.vercel

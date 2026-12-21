@@ -1,6 +1,6 @@
 import { chromium, type Browser } from 'playwright';
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import { startStaticServer } from '../support/static-server';
+import { startAppServer } from '../support/app-server';
 
 const home = {
   title: 'aznews.ai — Catequese',
@@ -18,7 +18,7 @@ let browser: Browser | undefined;
 let closeServer: (() => Promise<void>) | undefined;
 
 beforeAll(async () => {
-  const server = await startStaticServer('dist/aznews/browser');
+  const server = await startAppServer();
   baseUrl = server.url;
   closeServer = server.close;
 

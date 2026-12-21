@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/ssr.mjs": {
+      "includeFiles": "dist/aznews/**"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/ssr" }]
+}
