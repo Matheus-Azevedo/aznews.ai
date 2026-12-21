@@ -44,8 +44,8 @@ api/
 infra/
   compose.yaml
 tests/
-  client/              # E2E do front (servidor real + Playwright)
-  server/              # E2E da API (servidor + banco reais)
+  app/                 # E2E do front, espelha src/app (servidor real + Playwright)
+  server/              # E2E da API, espelha src/server (servidor + banco reais)
   support/             # utilitários dos testes
 public/
   assets/
