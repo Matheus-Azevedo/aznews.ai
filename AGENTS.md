@@ -38,7 +38,7 @@ src/
   server/              # back (só roda no servidor)
     api/router.ts      # rotas da API
     api/v1/status.ts
-    infra/database.ts
+    database/database.ts
 api/
   ssr.mjs              # função da Vercel que reaproveita o servidor do build
 infra/

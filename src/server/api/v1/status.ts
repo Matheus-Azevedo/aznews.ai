@@ -1,4 +1,4 @@
-import { query } from '../../infra/database';
+import { query } from '../../database/database';
 
 export interface Status {
   updated_at: string;
