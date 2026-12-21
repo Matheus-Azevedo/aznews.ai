@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import { startApiServer } from '../../../../support/api-server';
+import { startAppServer } from '../../../../support/app-server';
 
 let baseUrl = '';
 let closeServer: (() => Promise<void>) | undefined;
 
 beforeAll(async () => {
-  const server = await startApiServer();
+  const server = await startAppServer();
   baseUrl = server.url;
   closeServer = server.close;
 });
