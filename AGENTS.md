@@ -68,3 +68,19 @@ npm run format
 ```
 
 Desenvolvimento local: `http://localhost:4200` (`README.md`). O build de produção gera `dist/aznews/browser` (estáticos) e `dist/aznews/server/server.mjs` (servidor).
+
+## Fluxo de trabalho (GitHub Flow)
+
+Seguir sempre o GitHub Flow:
+
+1. Antes de começar, atualizar a `main` (`git checkout main && git pull --ff-only`) e criar a branch de trabalho a partir dela.
+2. Nunca commitar direto na `main`: todo trabalho vai em uma branch curta, com nome descritivo (ex.: `feat/...`, `fix/...`, `docs/...`, `refactor/...`).
+3. Commits no padrão Conventional Commits (`commitlint.config.mjs`).
+4. Abrir um Pull Request para a `main` e fazer o merge por ele.
+5. Depois do merge, apagar a branch remota e a local, e voltar para a `main` atualizada:
+
+```bash
+git push origin --delete <branch>
+git checkout main && git pull --ff-only
+git branch -d <branch>
+```
