@@ -55,7 +55,7 @@
     "vitest": "^4.1.12"
   },
   "lint-staged": {
-    "*.{ts,html}": [
+    "*.{ts,html,js,mjs,cjs}": [
       "eslint --fix",
       "prettier --write"
     ],
