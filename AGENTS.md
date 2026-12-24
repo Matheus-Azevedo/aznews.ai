@@ -16,7 +16,7 @@ Escopo atual: **uma landing page** com imagem em `public/assets/ia-catequese-cat
 
 | Camada    | Escolha                                                                      |
 | --------- | ---------------------------------------------------------------------------- |
-| Framework | Angular 21 (LTS) com SSR (`@angular/ssr`)                                    |
+| Framework | Angular 22 com SSR (`@angular/ssr`)                                          |
 | Runtime   | Node.js 26 (`engines.node` no `package.json`, `.nvmrc`)                      |
 | Linguagem | TypeScript                                                                   |
 | Estilos   | `src/styles.css` com variáveis `:root` e `prefers-color-scheme`              |

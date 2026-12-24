@@ -1,6 +1,6 @@
 # aznews.ai
 
-Projeto do **Curso Dev**: inteligência artificial em diálogo com a fé católica. O repositório entrega uma **landing page** em [Angular](https://angular.dev/) 21 (LTS) com SSR (`@angular/ssr`) e uma API em Express no mesmo servidor.
+Projeto do **Curso Dev**: inteligência artificial em diálogo com a fé católica. O repositório entrega uma **landing page** em [Angular](https://angular.dev/) 22 com SSR (`@angular/ssr`) e uma API em Express no mesmo servidor.
 
 **Stack:** CSS em `src/styles.css`, fontes Crimson Pro e Source Sans 3, imagem em `public/assets/`, PostgreSQL 19.0.
 
