@@ -32,6 +32,10 @@ Toda rota da API precisa de um teste E2E em `tests/server/api/...` que sobe o se
 (`tests/support/app-server.ts`) e acessa o banco real. O caminho do teste espelha a URL,
 com um arquivo por método (ex.: `tests/server/api/v1/status/get.spec.ts`).
 
+Testes não usam mocks, spies nem stubs (`vi.mock`, `vi.fn`, `vi.spyOn`, `vi.stubGlobal` etc.):
+o ESLint bloqueia em `tests/` via `vitest/no-restricted-vi-methods`. Todo teste precisa ter
+ao menos uma asserção (`expect.requireAssertions` no `vitest.config.ts`).
+
 ## Estrutura
 
 ```

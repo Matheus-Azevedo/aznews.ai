@@ -1,16 +1,29 @@
 // @ts-check
-const eslint = require('@eslint/js');
+const js = require('@eslint/js');
 const { defineConfig } = require('eslint/config');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 const vitest = require('@vitest/eslint-plugin');
 const eslintConfigPrettier = require('eslint-config-prettier/flat');
 
+const noMocksMessage =
+  'Testes usam o servidor e o banco reais; mocks não são permitidos (AGENTS.md).';
+
 module.exports = defineConfig([
   {
+    files: ['**/*.{js,mjs,cjs}'],
+    plugins: { js },
+    extends: ['js/recommended'],
+  },
+  {
+    files: ['eslint.config.js'],
+    languageOptions: { sourceType: 'commonjs' },
+  },
+  {
     files: ['**/*.ts'],
+    plugins: { js },
     extends: [
-      eslint.configs.recommended,
+      'js/recommended',
       tseslint.configs.recommended,
       tseslint.configs.stylistic,
       angular.configs.tsRecommended,
@@ -38,6 +51,25 @@ module.exports = defineConfig([
   {
     files: ['tests/**/*.ts'],
     extends: [vitest.configs.recommended],
+    rules: {
+      'vitest/no-restricted-vi-methods': [
+        'error',
+        Object.fromEntries(
+          [
+            'mock',
+            'doMock',
+            'unmock',
+            'doUnmock',
+            'importMock',
+            'mockObject',
+            'fn',
+            'spyOn',
+            'stubGlobal',
+            'stubEnv',
+          ].map((method) => [method, noMocksMessage]),
+        ),
+      ],
+    },
   },
   {
     files: ['**/*.html'],
