@@ -60,5 +60,11 @@
       "prettier --write"
     ],
     "*.css": "prettier --write"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "lmdb": false,
+    "msgpackr-extract": false,
+    "@parcel/watcher": false
   }
 }

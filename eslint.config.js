@@ -7,7 +7,7 @@ const vitest = require('@vitest/eslint-plugin');
 const eslintConfigPrettier = require('eslint-config-prettier/flat');
 
 const noMocksMessage =
-  'Testes usam o servidor e o banco reais; mocks não são permitidos (AGENTS.md).';
+  'Testes usam o servidor e o banco reais; mocks, spies, stubs e fake timers não são permitidos (AGENTS.md).';
 
 module.exports = defineConfig([
   {
@@ -66,6 +66,25 @@ module.exports = defineConfig([
             'spyOn',
             'stubGlobal',
             'stubEnv',
+            'useFakeTimers',
+            'useRealTimers',
+            'setSystemTime',
+            'getMockedSystemTime',
+            'getRealSystemTime',
+            'advanceTimersByTime',
+            'advanceTimersByTimeAsync',
+            'advanceTimersToNextTimer',
+            'advanceTimersToNextTimerAsync',
+            'advanceTimersToNextFrame',
+            'runAllTimers',
+            'runAllTimersAsync',
+            'runOnlyPendingTimers',
+            'runOnlyPendingTimersAsync',
+            'runAllTicks',
+            'runAllImmediates',
+            'clearAllTimers',
+            'getTimerCount',
+            'isFakeTimers',
           ].map((method) => [method, noMocksMessage]),
         ),
       ],
