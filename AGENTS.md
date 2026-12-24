@@ -32,9 +32,30 @@ Toda rota da API precisa de um teste E2E em `tests/server/api/...` que sobe o se
 (`tests/support/app-server.ts`) e acessa o banco real. O caminho do teste espelha a URL,
 com um arquivo por método (ex.: `tests/server/api/v1/status/get.spec.ts`).
 
-Testes não usam mocks, spies nem stubs (`vi.mock`, `vi.fn`, `vi.spyOn`, `vi.stubGlobal` etc.):
-o ESLint bloqueia em `tests/` via `vitest/no-restricted-vi-methods`. Todo teste precisa ter
-ao menos uma asserção (`expect.requireAssertions` no `vitest.config.ts`).
+Testes não usam mocks, spies, stubs nem fake timers (`vi.mock`, `vi.fn`, `vi.spyOn`,
+`vi.stubGlobal`, `vi.useFakeTimers`, `vi.setSystemTime` etc.): o ESLint bloqueia em `tests/` via
+`vitest/no-restricted-vi-methods`. Todo teste precisa ter ao menos uma asserção
+(`expect.requireAssertions` no `vitest.config.ts`).
+
+## Segurança de dependências
+
+Scripts de instalação (`install`, `postinstall`) de dependências ficam bloqueados: só rodam os
+aprovados em `allowScripts` no `package.json`, e `.npmrc` (`strict-allow-scripts=true`) faz a
+instalação falhar se aparecer um script sem decisão. Hoje nenhum é necessário (todos negados).
+
+Para aprovar um script (`npm install-scripts approve <pkg>`), antes:
+
+1. Provar que é estritamente necessário: instalação limpa com o pacote bloqueado e build, lint,
+   testes e `npm start` quebrando sem ele.
+2. Conferir a origem (`npm view <pkg>`): repositório oficial, mantenedores esperados e, de
+   preferência, proveniência SLSA ligada ao commit e ao workflow que gerou o pacote.
+3. Ler o script que vai rodar e confirmar que só compila ou valida, sem rede nem escrita fora do pacote.
+4. Confirmar que não há advisory aberto (`npm audit`) nem troca suspeita de mantenedor.
+5. Aprovar com versão fixada (`pkg@x.y.z`, padrão do npm) e registrar o motivo no PR.
+
+O workflow `security.yml` roda em todo PR, na `main` e semanalmente: `npm audit signatures`,
+`npm audit --omit=dev --audit-level=high` (bloqueia) e `npm audit` de desenvolvimento (só aviso).
+O Dependabot (`.github/dependabot.yml`) abre PRs semanais de npm e GitHub Actions.
 
 ## Estrutura
 
