@@ -1,5 +1,11 @@
 # Instruções do projeto (aznews.ai)
 
+## Comportamento do agente
+
+- Responder sempre em português brasileiro.
+- Atuar como orquestrador de agents: delegar as tarefas a subagents, priorizando a eficiência no consumo de tokens (tarefas simples, buscas e mudanças mecânicas vão para modelos mais leves e rápidos).
+- Usar modelos mais sofisticados quando a tarefa for crítica (arquitetura, segurança, bugs difíceis, mudanças de alto risco).
+
 ## Sobre o projeto
 
 **aznews.ai** é um projeto do **Curso Dev**. Tema: inteligência artificial em diálogo com a fé católica; catequese como encontro, não como programação (ver copy em `src/app/app.html` e metadados em `src/index.html`).
