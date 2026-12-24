@@ -54,8 +54,19 @@ Para aprovar um script (`npm install-scripts approve <pkg>`), antes:
 5. Aprovar com versão fixada (`pkg@x.y.z`, padrão do npm) e registrar o motivo no PR.
 
 O workflow `security.yml` roda em todo PR, na `main` e semanalmente: `npm audit signatures`,
-`npm audit --omit=dev --audit-level=high` (bloqueia) e `npm audit` de desenvolvimento (só aviso).
-O Dependabot (`.github/dependabot.yml`) abre PRs semanais de npm e GitHub Actions.
+`npm audit --omit=dev --audit-level=high` (bloqueia) e `npm audit` de desenvolvimento (só aviso
+em PR; na execução semanal falha a partir de high).
+
+Atualizações de dependências:
+
+- O Dependabot (`.github/dependabot.yml`) abre PRs semanais de npm e GitHub Actions, além dos de
+  segurança.
+- Patch e minor do Dependabot entram em auto-merge (`dependabot-auto-merge.yml`): o merge acontece
+  sozinho depois da aprovação do code owner e dos checks verdes.
+- Majors não têm auto-merge. Os do Angular, `angular-eslint` e TypeScript são fechados, porque
+  exigem `ng update`; o workflow `angular-update.yml` abre uma issue por mês quando houver major
+  novo.
+- Nunca atualizar pacotes do Angular pela metade: use `ng update` e revise as migrações.
 
 ## Estrutura
 

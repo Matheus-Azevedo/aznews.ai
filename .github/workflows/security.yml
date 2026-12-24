@@ -33,5 +33,14 @@ jobs:
       - name: Vulnerabilidades em produção (bloqueia a partir de high)
         run: npm audit --omit=dev --audit-level=high
 
-      - name: Vulnerabilidades em desenvolvimento (apenas aviso)
-        run: npm audit || echo "::warning title=npm audit (dev)::Há vulnerabilidades em dependências de desenvolvimento. Rode 'npm audit' para detalhes."
+      # Em PR e push só avisa, para um advisory novo não travar trabalho sem relação com ele.
+      # Na execução semanal falha a partir de high, e o GitHub notifica por e-mail.
+      - name: Vulnerabilidades em desenvolvimento
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          if [ "$EVENTO" = "schedule" ]; then
+            npm audit --audit-level=high
+          else
+            npm audit || echo "::warning title=npm audit (dev)::Há vulnerabilidades em dependências de desenvolvimento. Rode 'npm audit' para detalhes."
+          fi
