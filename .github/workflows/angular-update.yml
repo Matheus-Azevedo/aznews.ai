@@ -1,0 +1,54 @@
+name: Atualização do Angular
+
+on:
+  schedule:
+    - cron: '0 12 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verificar:
+    name: Verificar major do Angular
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Listar atualizações do ng update
+        id: ng
+        run: |
+          npx ng update 2>&1 | tee ng-update.txt
+          majors=$(awk '$3 == "->" { split($2, a, "."); split($4, b, "."); if (b[1] > a[1]) print }' ng-update.txt)
+          {
+            echo 'majors<<EOF'
+            echo "$majors"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      # Issue em vez de PR: PR aberto com GITHUB_TOKEN não dispara os checks exigidos
+      # pelo ruleset, e o `ng update` de major precisa de revisão.
+      - name: Abrir issue
+        if: steps.ng.outputs.majors != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAJORS: ${{ steps.ng.outputs.majors }}
+        run: |
+          titulo="Atualização major do Angular disponível"
+          if [ -n "$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[].number')" ]; then
+            echo "Issue já aberta."
+            exit 0
+          fi
+          gh issue create --title "$titulo" --body "$(printf '%s\n\n```\n%s\n```\n\n%s\n' \
+            'O `ng update` encontrou nova versão major:' \
+            "$MAJORS" \
+            'Seguir o GitHub Flow: branch a partir da `main`, `npx ng update @angular/core @angular/cli angular-eslint`, revisar as migrações (principalmente as de segurança), validar lint, testes e `npm start`, e abrir PR.')"
