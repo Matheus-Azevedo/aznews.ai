@@ -32,9 +32,11 @@ Toda rota da API precisa de um teste E2E em `tests/server/api/...` que sobe o se
 (`tests/support/app-server.ts`) e acessa o banco real. O caminho do teste espelha a URL,
 com um arquivo por método (ex.: `tests/server/api/v1/status/get.spec.ts`).
 
-Testes não usam mocks, spies, stubs nem fake timers (`vi.mock`, `vi.fn`, `vi.spyOn`,
-`vi.stubGlobal`, `vi.useFakeTimers`, `vi.setSystemTime` etc.): o ESLint bloqueia em `tests/` via
-`vitest/no-restricted-vi-methods`. Todo teste precisa ter ao menos uma asserção
+Testes não usam mocks, spies nem stubs (`vi.mock`, `vi.fn`, `vi.spyOn`, `vi.stubGlobal`,
+`vi.stubEnv` etc.): o ESLint bloqueia em `tests/` via `vitest/no-restricted-vi-methods`. Fake timers
+(`vi.useFakeTimers`, `vi.setSystemTime` etc.) são permitidos para testes que dependem de tempo; com
+servidor, `fetch` e banco reais, restaure o relógio (`vi.useRealTimers()`) ao fim do teste e evite
+deixá-lo falso durante chamadas de rede. Todo teste precisa ter ao menos uma asserção
 (`expect.requireAssertions` no `vitest.config.ts`).
 
 ## Segurança de dependências
@@ -62,13 +64,15 @@ em PR; na execução semanal falha a partir de high).
 
 Atualizações de dependências:
 
-- O Dependabot (`.github/dependabot.yml`) abre PRs semanais de npm e GitHub Actions, além dos de
-  segurança.
-- Patch e minor do Dependabot entram em auto-merge (`dependabot-auto-merge.yml`): o merge acontece
+- As versões do projeto são controladas por nós: o Dependabot **não** abre PRs de atualização de
+  versão (`open-pull-requests-limit: 0` em `.github/dependabot.yml`). Subir versão é decisão do
+  mantenedor, em PR próprio (`npm update`, `ng update`).
+- O Dependabot só abre PRs de **segurança**, quando sai advisory para algo que usamos.
+- Patch e minor desses PRs entram em auto-merge (`dependabot-auto-merge.yml`): o merge acontece
   sozinho depois da aprovação do code owner e dos checks verdes.
 - Majors não têm auto-merge. Os do Angular, `angular-eslint` e TypeScript são fechados, porque
   exigem `ng update`; o workflow `angular-update.yml` abre uma issue por mês quando houver major
-  novo.
+  novo do Angular.
 - Nunca atualizar pacotes do Angular pela metade: use `ng update` e revise as migrações.
 
 ## Estrutura
