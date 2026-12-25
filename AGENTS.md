@@ -53,7 +53,10 @@ Para aprovar um script (`npm install-scripts approve <pkg>`), antes:
 4. Confirmar que não há advisory aberto (`npm audit`) nem troca suspeita de mantenedor.
 5. Aprovar com versão fixada (`pkg@x.y.z`, padrão do npm) e registrar o motivo no PR.
 
-O workflow `security.yml` roda em todo PR, na `main` e semanalmente: `npm audit signatures`,
+O workflow `security.yml` dispara em todo PR, na `main` e semanalmente (o ruleset exige o check,
+então o gatilho não pode ter filtro de caminhos). Em PR e push, as etapas pesadas só rodam se
+`package.json`, `package-lock.json`, `.npmrc` ou o próprio `security.yml` mudaram; sem mudança o
+job passa em segundos. A execução semanal sempre audita tudo: `npm audit signatures`,
 `npm audit --omit=dev --audit-level=high` (bloqueia) e `npm audit` de desenvolvimento (só aviso
 em PR; na execução semanal falha a partir de high).
 

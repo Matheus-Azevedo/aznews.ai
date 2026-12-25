@@ -1,5 +1,8 @@
 name: Segurança
 
+# O workflow roda em todo PR e push na `main` porque o ruleset exige o check
+# "Segurança de dependências": com filtro `paths` no gatilho, ele nunca seria reportado
+# nos PRs sem mudança de dependência e o merge ficaria travado. O filtro fica nos passos.
 on:
   push:
     branches: [main]
@@ -15,9 +18,40 @@ jobs:
     name: Segurança de dependências
     runs-on: ubuntu-latest
     steps:
+      # Profundidade 2: em PR o checkout é o commit de merge, e em push na `main` também
+      # (merge de PR), então `HEAD^1` é a base e `HEAD^1..HEAD` é o que mudou.
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+
+      - name: Verificar se dependências mudaram
+        id: mudancas
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          # A execução semanal sempre audita tudo.
+          if [ "$EVENTO" = "schedule" ]; then
+            echo "rodar=true" >> "$GITHUB_OUTPUT"
+            echo "Execução agendada: auditoria completa."
+            exit 0
+          fi
+          # Sem commit pai (ou diff impossível), audita por segurança.
+          if ! arquivos=$(git diff --name-only HEAD^1 HEAD 2>/dev/null); then
+            echo "rodar=true" >> "$GITHUB_OUTPUT"
+            echo "Não foi possível comparar com a base: auditoria completa."
+            exit 0
+          fi
+          echo "Arquivos alterados:"
+          echo "$arquivos"
+          if echo "$arquivos" | grep -qxE 'package\.json|package-lock\.json|\.npmrc|\.github/workflows/security\.yml'; then
+            echo "rodar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "rodar=false" >> "$GITHUB_OUTPUT"
+            echo "Nenhum arquivo de dependência mudou: auditoria pulada."
+          fi
 
       - uses: actions/setup-node@v7.2.0
+        if: steps.mudancas.outputs.rodar == 'true'
         with:
           node-version-file: package.json
           cache: npm
@@ -25,17 +59,21 @@ jobs:
       # `.npmrc` tem strict-allow-scripts=true: script de instalação sem decisão
       # registrada em `allowScripts` (package.json) faz esta etapa falhar.
       - name: Instalar dependências
+        if: steps.mudancas.outputs.rodar == 'true'
         run: npm ci
 
       - name: Assinaturas e proveniência do registry
+        if: steps.mudancas.outputs.rodar == 'true'
         run: npm audit signatures
 
       - name: Vulnerabilidades em produção (bloqueia a partir de high)
+        if: steps.mudancas.outputs.rodar == 'true'
         run: npm audit --omit=dev --audit-level=high
 
       # Em PR e push só avisa, para um advisory novo não travar trabalho sem relação com ele.
       # Na execução semanal falha a partir de high, e o GitHub notifica por e-mail.
       - name: Vulnerabilidades em desenvolvimento
+        if: steps.mudancas.outputs.rodar == 'true'
         env:
           EVENTO: ${{ github.event_name }}
         run: |
