@@ -47,3 +47,4 @@ Na Vercel, a home pré-renderizada é servida como arquivo estático e as demais
 npm run lint
 npm run format
 ```
+
