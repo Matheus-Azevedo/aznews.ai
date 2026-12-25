@@ -1,8 +1,13 @@
 version: 2
 
+# Atualizações de versão ficam DESLIGADAS (`open-pull-requests-limit: 0`): quem decide quando
+# subir versão é o mantenedor (`npm update`, `ng update`). O Dependabot só abre PRs de
+# segurança, que têm limite próprio e não dependem deste campo. As opções abaixo valem para
+# esses PRs de segurança.
 updates:
   - package-ecosystem: npm
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
     commit-message:
@@ -21,22 +26,11 @@ updates:
       # Acompanha a versão do Node fixada em `engines.node`.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
-    groups:
-      angular:
-        patterns: ['@angular/*', '@angular-devkit/*', 'angular-eslint']
-      dev-dependencies:
-        dependency-type: development
-        exclude-patterns: ['@angular/*', '@angular-devkit/*', 'angular-eslint']
-      production-dependencies:
-        dependency-type: production
-        exclude-patterns: ['@angular/*']
 
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
     commit-message:
       prefix: 'chore(ci)'
-    groups:
-      github-actions:
-        patterns: ['*']
